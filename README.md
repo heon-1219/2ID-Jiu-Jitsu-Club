@@ -47,8 +47,8 @@ Set `DATABASE_URL` in `.env` to a real development Postgres database. The simple
 
 ```env
 DATABASE_URL="postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require&channel_binding=require"
-ADMIN_USERNAME=2idsbdeumt
-ADMIN_PASSWORD=1q2w3e4r!!
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
 JWT_SECRET=replace-with-a-long-random-secret-before-production
 ```
 
