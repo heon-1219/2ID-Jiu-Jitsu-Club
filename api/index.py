@@ -1,8 +1,10 @@
 import os
 from functools import lru_cache
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, status
 from dotenv import load_dotenv
+from fastapi.staticfiles import StaticFiles
 
 from api.database import CAPACITY, ClubRepository, DuplicateSignup, PostgresRepository, SessionFull, SessionNotFound, SignupNotFound
 from api.models import AttendanceUpdate, LoginRequest, SessionDraft, SessionUpdate, SignupRequest
@@ -121,3 +123,8 @@ def admin_update_attendance(signup_id: int, update: AttendanceUpdate, _: str = D
 @app.get("/api/admin/stats")
 def admin_stats(_: str = Depends(require_admin), repository: ClubRepository = Depends(get_repository)) -> dict:
     return repository.statistics()
+
+
+frontend_directory = Path(__file__).resolve().parent.parent / "dist"
+if frontend_directory.is_dir():
+    app.mount("/", StaticFiles(directory=frontend_directory, html=True), name="frontend")

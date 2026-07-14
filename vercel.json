@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "framework": "fastapi",
+  "buildCommand": "npm install && npm run build",
   "functions": {
-    "api/**/*.py": {
+    "api/index.py": {
+      "includeFiles": "dist/**",
       "excludeFiles": "{tests/**,src/**,docs/**,node_modules/**}"
     }
   }

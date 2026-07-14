@@ -1,9 +1,13 @@
 node_modules/
 dist/
-.env
-.env.local
+.env*
 .pytest_cache/
 __pycache__/
 *.py[cod]
 .venv/
 coverage/
+.vercel/
+.vercel_python_packages/
+.python-version
+pyproject.toml
+uv.lock

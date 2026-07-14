@@ -26,7 +26,7 @@ The code is ready to import into Vercel. Persistent data needs a managed Postgre
    | `ADMIN_PASSWORD` | `1q2w3e4r!!` |
    | `JWT_SECRET` | A new long random string; do not use the example value. |
 
-4. Click **Deploy**. Vercel runs `npm run build`, serves the Solid site from `dist`, and detects `api/index.py` as the FastAPI function.
+4. Click **Deploy**. Vercel runs `npm run build`, packages the resulting Solid site into the FastAPI function, and serves both the public site and `/api` from that one function.
 5. The API creates its two tables automatically on the first data request. Open the site, use **Admin**, sign in, and create the first training session.
 
 For a CLI deployment after `vercel login`:
